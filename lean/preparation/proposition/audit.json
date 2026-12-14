@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t 等于一有两个圈，空删集合、任意单删和双删均包括在量词内",
+      "clause": "source-claim",
+      "conclusion": "要求每阶段连通且距离和等于初态，且删尽所有指定顶点后是树",
+      "definitions": "用公共根、各圈非根位置及附叶表示原图，按统一的第 b 位置删点",
+      "dependencies": "使用 Mathlib 诱导图、连通性和 IsTree。证明需要公共根传输及参数平衡",
+      "hypotheses": "t 正使所选位置是圈中非根顶点。所用 b 化为式七的自然数表达",
+      "nonvacuity": "独立构造四十一顶点的图，四种删除状态均由广度优先计算得到相同指数",
+      "quantifiers": "所有正自然数 t 构造一张图，对全体圈编号的任意删除子集量化",
+      "scope_and_credit": "第四页解出所有删除步的指数相等，交换未删圈覆盖任意删除子集",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "635ca7a20805d397a5195f30dc8b193b7e4d0f2589985d12a00add0a2170c845",
+  "repository": "lean4human/L4H-20261214-113519-9C64-RootedCycleConstructionPreservesWienerIndex",
+  "reviewer_operation": "site-review-eHyojz5yyniL_uXx1H1HvTKMRztky5SzThG2plfEJ1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "所有正自然数 t 构造一张图，对全体圈编号的任意删除子集量化。用公共根、各圈非根位置及附叶表示原图，按统一的第 b 位置删点。t 正使所选位置是圈中非根顶点。所用 b 化为式七的自然数表达。要求每阶段连通且距离和等于初态，且删尽所有指定顶点后是树。t 等于一有两个圈，空删集合、任意单删和双删均包括在量词内。独立构造四十一顶点的图，四种删除状态均由广度优先计算得到相同指数。使用 Mathlib 诱导图、连通性和 IsTree。证明需要公共根传输及参数平衡。第四页解出所有删除步的指数相等，交换未删圈覆盖任意删除子集",
+  "source_digest": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
+  "target_id": "proposition"
+}

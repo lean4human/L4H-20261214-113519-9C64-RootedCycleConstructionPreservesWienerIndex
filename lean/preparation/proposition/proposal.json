@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "removals",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, 0 < t →\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    ∃ b : Fin n, b.val = soltesGeneratedB t ∧\n      (bouquet (k := k) (n := n) (r := r)).Connected ∧\n      (∀ removed : Finset (Fin k),\n        (bouquetAfter (r := r) b removed).Connected ∧\n        doubledWiener (bouquetAfter (r := r) b removed) = doubledWiener (bouquet (k := k) (n := n) (r := r))) ∧\n      (bouquetAfter (r := r) b (Finset.univ : Finset (Fin k))).IsTree",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-920a6158bd14002dba46f534e735b8db8f90ba2a",
+  "reading": {
+    "en": {
+      "contribution": "This target fixes the actual graph and every allowable induced deletion.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "This target fixes the actual graph and every allowable induced deletion.",
+      "statement": "With the parameters of Equation 7, choose on each cycle the same vertex position at distance $b$ from the common root. After deleting the designated vertices in any chosen subset of copies, the graph remains connected with the same Wiener index. Deleting all designated vertices gives a tree.",
+      "title": "Exact rooted cycle construction with a stationary Wiener index"
+    },
+    "zh": {
+      "contribution": "这条题固定原图及每个允许的诱导删点子图。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这条题固定原图及每个允许的诱导删点子图。",
+      "statement": "按原文式七给出参数，在各圈中选取距公共根为 $b$ 的同一位置。任选若干圈删去其中的指定顶点，图仍连通且维纳指数保持不变。删完全部指定顶点后得到一棵树。",
+      "title": "维纳指数保持不变的显式共根圈构造"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C64-RootedCycleConstructionPreservesWienerIndex",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "With the parameters of Equation 7, choose on each cycle the same vertex position at distance $b$ from the common root. After deleting the designated vertices in any chosen subset of copies, the graph remains connected with the same Wiener index. Deleting all designated vertices gives a tree.",
+      "correspondence": "This target fixes the actual graph and every allowable induced deletion.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-eHyojz5yyniL_uXx1H1HvTKMRztky5SzThG2plfEJ1Y",
+      "scope": "Page 4, Section 5, all stages of the explicit construction",
+      "source_statement": "removals"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-920a6158bd14002dba46f534e735b8db8f90ba2a",
+    "reviewer": "site-review-eHyojz5yyniL_uXx1H1HvTKMRztky5SzThG2plfEJ1Y",
+    "source_sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
+    "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 4, Section 5, all stages of the explicit construction",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "920a6158bd14002dba46f534e735b8db8f90ba2a",
+    "sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731"
+  },
+  "source_digest": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
+  "sources": {
+    "README.md": {
+      "sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef soltesGeneratedN (t : ℕ) : ℕ := 18 * t^2\n\ndef soltesGeneratedK (t : ℕ) : ℕ := 3 * t^2 - 1\n\ndef soltesGeneratedR (t : ℕ) : ℕ := 6 * t^2\n\ndef soltesGeneratedB (t : ℕ) : ℕ := 9 * t^2 - 3*t\n\nabbrev BouquetVertex (k n r : ℕ) :=\n  Option ((Fin k × Fin (n-1)) ⊕ Fin r)\n\ndef bouquetAt {k n r : ℕ} (branch : Fin k) (j : Fin n) : BouquetVertex k n r :=\n  if atHub : j.val = 0 then none\n  else some (Sum.inl (branch,⟨j.val-1,by have := j.isLt; omega⟩))\n\ndef bouquet {k n r : ℕ} : SimpleGraph (BouquetVertex k n r) :=\n  SimpleGraph.fromEdgeSet {edge | \n    (∃ (branch : Fin k) (x y : Fin n), (cycleGraph n).Adj x y ∧\n      edge = s(bouquetAt branch x,bouquetAt branch y)) ∨\n    ∃ j : Fin r, edge = s(none,some (Sum.inr j))}\n\ndef bouquetRemoved {k n r : ℕ} (j : Fin n) (branches : Finset (Fin k)) :\n    Finset (BouquetVertex k n r) :=\n  branches.image (fun branch => bouquetAt branch j)\n\ndef bouquetAfter {k n r : ℕ} (j : Fin n) (branches : Finset (Fin k)) :\n    SimpleGraph {v : BouquetVertex k n r // v ∉ bouquetRemoved j branches} :=\n  bouquet.induce {v | v ∉ bouquetRemoved j branches}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, 0 < t →\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    ∃ b : Fin n, b.val = soltesGeneratedB t ∧\n      (bouquet (k := k) (n := n) (r := r)).Connected ∧\n      (∀ removed : Finset (Fin k),\n        (bouquetAfter (r := r) b removed).Connected ∧\n        doubledWiener (bouquetAfter (r := r) b removed) = doubledWiener (bouquet (k := k) (n := n) (r := r))) ∧\n      (bouquetAfter (r := r) b (Finset.univ : Finset (Fin k))).IsTree\n",
+    "state": "preparing",
+    "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388"
+  },
+  "target_id": "proposition"
+}
