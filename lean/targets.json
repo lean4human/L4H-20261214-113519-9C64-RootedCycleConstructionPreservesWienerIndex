@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C64-RootedCycleConstructionPreservesWienerIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388",
+      "source": {
+        "revision": "920a6158bd14002dba46f534e735b8db8f90ba2a",
+        "path": "README.md",
+        "sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 4, Section 5, all stages of the explicit construction",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "With the parameters of Equation 7, choose on each cycle the same vertex position at distance $b$ from the common root. After deleting the designated vertices in any chosen subset of copies, the graph remains connected with the same Wiener index. Deleting all designated vertices gives a tree.",
+          "title": "Exact rooted cycle construction with a stationary Wiener index",
+          "value": "This target fixes the actual graph and every allowable induced deletion."
+        },
+        "zh": {
+          "statement": "按原文式七给出参数，在各圈中选取距公共根为 $b$ 的同一位置。任选若干圈删去其中的指定顶点，图仍连通且维纳指数保持不变。删完全部指定顶点后得到一棵树。",
+          "title": "维纳指数保持不变的显式共根圈构造",
+          "value": "这条题固定原图及每个允许的诱导删点子图。"
+        }
+      }
+    }
+  }
 }
