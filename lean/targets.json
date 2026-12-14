@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388",
-      "source": {
-        "revision": "920a6158bd14002dba46f534e735b8db8f90ba2a",
-        "path": "README.md",
-        "sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 4, Section 5, all stages of the explicit construction",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "With the parameters of Equation 7, choose on each cycle the same vertex position at distance $b$ from the common root. After deleting the designated vertices in any chosen subset of copies, the graph remains connected with the same Wiener index. Deleting all designated vertices gives a tree.",
@@ -35,7 +23,43 @@
           "title": "维纳指数保持不变的显式共根圈构造",
           "value": "这条题固定原图及每个允许的诱导删点子图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "With the parameters of Equation 7, choose on each cycle the same vertex position at distance $b$ from the common root. After deleting the designated vertices in any chosen subset of copies, the graph remains connected with the same Wiener index. Deleting all designated vertices gives a tree.",
+          "correspondence": "This target fixes the actual graph and every allowable induced deletion.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-eHyojz5yyniL_uXx1H1HvTKMRztky5SzThG2plfEJ1Y",
+          "scope": "Page 4, Section 5, all stages of the explicit construction",
+          "source_statement": "removals"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "135f18b2e940278680b9b74acfefb0a74abb2bf6e947eef5491a2c0662fd757a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "635ca7a20805d397a5195f30dc8b193b7e4d0f2589985d12a00add0a2170c845"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-920a6158bd14002dba46f534e735b8db8f90ba2a",
+        "reviewer": "site-review-eHyojz5yyniL_uXx1H1HvTKMRztky5SzThG2plfEJ1Y",
+        "source_sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731",
+        "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 4, Section 5, all stages of the explicit construction",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "920a6158bd14002dba46f534e735b8db8f90ba2a",
+        "sha256": "d353b3ab38f58d220e256c368582e8a4bc79de0c2ab4e2e7ef9854470d8bc731"
+      },
+      "state": "ready",
+      "target_digest": "6f14b8ee5aed6dfc0c9de1e1c3483b807311e8844a3f6ee73264b27043ffe388"
     }
   }
 }
